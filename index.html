@@ -242,7 +242,6 @@
 </head>
 <!-- BOTÓN LLAMAR -->
 <a href="tel:+526646351809"
-onclick="gtag('event','click_call',{'event_category':'contact','event_label':'telefono'});"
 style="position:fixed; bottom:80px; left:20px; background:#0A84FF; color:white; padding:12px 16px; border-radius:50px; font-weight:bold; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:999;">
 Call
 </a>
@@ -497,7 +496,7 @@ WhatsApp
         <details>
           <summary>How do I schedule a consultation?</summary>
           <div class="muted" style="margin-top:8px">
-            Call from U.S. to<a href="tel:+526646351809">+52 664-635-1809</a> or send us a email
+            From the U.S., dial <a href="tel:+526646351809">+52 664-635-1809</a> from a mobile phone or 011 52 664 635 1809 from a landline. You can also email
             <a href="mailto:info@neurocirujanosentijuana.com">info@neurocirujanosentijuana.com</a>.
           </div>
         </details>
@@ -688,7 +687,7 @@ WhatsApp
       <div class="card">
         <p><strong>Neurological headache</strong></p>
         <p class="muted">
-          Review warning sings and understand when a headache may need further medical evaluation.
+          Review warning signs and understand when a headache may need further medical evaluation.
         </p>
         <a href="/symptoms/neurological-headache.html">
           Neurological headache: when to seek evaluation
@@ -945,5 +944,17 @@ WhatsApp
 
 
 
+  <script>
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href]:not([onclick])');
+      if (!link || typeof window.gtag !== 'function') return;
+
+      if (link.protocol === 'tel:' && link.pathname === '+526646351809') {
+        window.gtag('event', 'click_call', { event_category: 'contact', event_label: 'telefono' });
+      } else if (link.hostname === 'www.doctoralia.com.mx') {
+        window.gtag('event', 'click_doctoralia', { event_category: 'contact' });
+      }
+    });
+  </script>
 </body>
 </html>
